@@ -1,0 +1,67 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good evening"],
+      "responses": ["Hello! How can I help you today?", "Hi there — how can I assist?"]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thanks", "thank you", "thx", "thanks a lot"],
+      "responses": ["You're welcome!", "Happy to help!"]
+    },
+    {
+      "tag": "order_status",
+      "patterns": [
+        "where is my order",
+        "track my order",
+        "order status",
+        "what is the status of order #12345"
+      ],
+      "responses": [
+        "Can you share your order id (e.g. 123456) so I can check the status?",
+        "Please provide the order number and I'll look it up."
+      ]
+    },
+    {
+      "tag": "return_policy",
+      "patterns": ["return policy", "how to return", "I want to return an item", "how long to return"],
+      "responses": [
+        "Our return window is 15 days from delivery. Would you like to start a return?",
+        "You can return items within 15 days. I can help start the process if you give your order id."
+      ]
+    },
+    {
+      "tag": "shipping_info",
+      "patterns": ["shipping", "delivery time", "when will it arrive", "shipping cost"],
+      "responses": [
+        "Standard shipping takes 3-7 business days. Express is 1-2 business days.",
+        "Shipping depends on your location; standard is usually 3-7 days."
+      ]
+    },
+    {
+      "tag": "payment_methods",
+      "patterns": ["payment methods", "how can I pay", "do you accept card", "upi", "net banking"],
+      "responses": [
+        "We accept credit/debit cards, UPI and netbanking.",
+        "Payment methods: cards, UPI, net banking."
+      ]
+    },
+    {
+      "tag": "cancel_order",
+      "patterns": ["cancel my order", "cancel order", "i want to cancel"],
+      "responses": [
+        "I can help cancel your order if it hasn't shipped. Please provide the order id.",
+        "Share the order id so I can check whether it can be cancelled."
+      ]
+    },
+    {
+      "tag": "escalate",
+      "patterns": ["human", "representative", "talk to support", "customer care"],
+      "responses": [
+        "I’ll connect you to a human agent. Please wait a moment while I transfer the chat.",
+        "I can escalate this to our support team. May I have your order id or email?"
+      ]
+    }
+  ]
+}

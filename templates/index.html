@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Customer Service Chatbot</title>
+  <style>
+    body{font-family: Arial, sans-serif; max-width:700px;margin:30px auto;}
+    #chat{border:1px solid #ddd;padding:10px;height:400px;overflow:auto;background:#fafafa}
+    .user{ text-align:right; margin:8px 0 }
+    .bot{ text-align:left; margin:8px 0 }
+    .bubble{display:inline-block;padding:8px 12px;border-radius:12px;max-width:75%}
+    .user .bubble{background:#0084ff;color:white}
+    .bot .bubble{background:#eee;color:#222}
+    #controls{margin-top:10px;display:flex;gap:8px}
+    input[type=text]{flex:1;padding:8px}
+  </style>
+</head>
+<body>
+  <h1>Customer Service Chatbot</h1>
+  <div id="chat"></div>
+  <div id="controls">
+    <input id="msg" type="text" placeholder="Type a message and press Enter" />
+    <button id="send">Send</button>
+    <select id="mode">
+      <option value="nlp">NLP (intent classifier)</option>
+      <option value="rule">Rule-based</option>
+    </select>
+  </div>
+
+  <script>
+    const chat = document.getElementById('chat');
+    const msgInput = document.getElementById('msg');
+    const sendBtn = document.getElementById('send');
+    const modeSel = document.getElementById('mode');
+
+    function appendMessage(text, who='bot') {
+      const div = document.createElement('div');
+      div.className = who;
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      b.innerText = text;
+      div.appendChild(b);
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const text = msgInput.value.trim();
+      if (!text) return;
+      appendMessage(text, 'user');
+      msgInput.value = '';
+      const res = await fetch('/chat', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({message: text, mode: modeSel.value})
+      });
+      const data = await res.json();
+      appendMessage(data.reply || "Sorry, no reply.");
+    }
+
+    sendBtn.onclick = sendMessage;
+    msgInput.onkeydown = (e) => { if (e.key === 'Enter') sendMessage(); };
+
+    // greet
+    appendMessage("Hello! I'm the customer support bot. Ask me about orders, returns, shipping, payments, or type 'human' to reach support.");
+  </script>
+</body>
+</html>
